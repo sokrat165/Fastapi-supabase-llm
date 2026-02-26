@@ -7,3 +7,4 @@ from .qanda import router as qanda_router_ai
 from .chat import router as chat_router
 from . files import router as files_router
 from . file_prompt import router as file_prompt
+from .video import router as video_router

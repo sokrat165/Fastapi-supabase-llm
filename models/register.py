@@ -38,3 +38,14 @@ class User(Base):
         cascade="all, delete-orphan"
     )
 
+    video_embeddings: Mapped[list["VideoEmbedding"]] = relationship(
+    "VideoEmbedding",
+    back_populates="user",
+    cascade="all, delete-orphan"
+)
+
+    user_files: Mapped[List["UserFile"]] = relationship(
+    "UserFile",
+    back_populates="user",
+    cascade="all, delete-orphan"
+    )

@@ -36,11 +36,8 @@ from src.core.database import db_factory, db_list  # your singleton factory & li
 async def get_chosen_db(
     db: Annotated[
         str,
-        Query(
-            default="local",
-            description="Database to use: 'local' (PostgreSQL) or 'supabase'"
-        )
-    ]
+        Query(description="Database to use: 'local' (PostgreSQL) or 'supabase'")
+    ] = "local"
 ) -> AsyncGenerator[AsyncSession, None]:
     """
     FastAPI dependency to provide AsyncSession for the chosen database.

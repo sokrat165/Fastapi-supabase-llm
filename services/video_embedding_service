@@ -1,0 +1,20 @@
+from typing import List
+from src.LLM_Clients.embedding_factory import get_embedding_client
+from src.LLM_Clients.embedding_base import EmbeddingInput
+
+async def generate_embeddings(texts: List[str]) -> List[List[float]]:
+    # Get your embedding client (Cohere in this case)
+    client = get_embedding_client("cohere")
+
+    # Wrap input texts
+    input_data = EmbeddingInput(texts=texts)
+    
+    # Call the async embed method
+    response = await client.embed(
+        input=input_data,
+        model="embed-multilingual-v3.0",
+        input_type="search_document"
+    )
+
+    # Extract embeddings from the response object
+    return response.embeddings

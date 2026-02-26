@@ -2,7 +2,7 @@ from fastapi import FastAPI
 
 from src.api import (students_router, items_router, register_router, auth_router,
                       qanda_router_ai,qanda_router, chat_router, files_router,
-                      file_prompt)
+                      file_prompt, video_router)
 
 
 app = FastAPI(
@@ -19,6 +19,7 @@ app.include_router(qanda_router)
 app.include_router(chat_router)
 app.include_router(files_router)
 app.include_router(file_prompt)
+app.include_router(video_router)
 
 @app.get("/health")
 async def health():
